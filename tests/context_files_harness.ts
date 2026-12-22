@@ -117,9 +117,9 @@ try {
 	const trigger = { messageType: "custom", message: { role: "custom", customType: "fixture", content: "probe", display: false, timestamp: 1 } };
 	const result = await runner.emitBeforeAgentStart(trigger as never, options);
 
-	check("ypi removes the symlinked and copied duplicates from the run options", () => {
+	check("ypi retains the nearer copy and drops the matching symlink", () => {
 		assert.deepEqual(fixtureContextFiles(fixture, result.systemPromptOptions.contextFiles), deduplicatedOrder(fixture));
-		assert.equal(loaded.length, result.systemPromptOptions.contextFiles.length + 2, "only the two exact duplicates are removed");
+		assert.equal(loaded.length, result.systemPromptOptions.contextFiles.length + 1, "only the exact duplicate is removed");
 		assert.deepEqual(fixtureContextFiles(fixture, loaded), piLoadedOrder(fixture), "Pi's base prompt options are not mutated");
 		assert.ok(result.systemPromptOptions.sections.ypi, "ypi still adds its prompt section");
 	});

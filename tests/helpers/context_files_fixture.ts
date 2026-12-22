@@ -84,7 +84,7 @@ export function piLoadedOrder(fixture: ContextFileFixture): RenderedContextFile[
 	const { paths, contents } = fixture;
 	return [
 		{ path: paths.global, content: contents.global },
-		{ path: paths.shared, content: contents.shared },
+		// Pi 1.11 keeps the nearer symlink when both paths resolve to one file.
 		{ path: paths.middle, content: contents.middle },
 		{ path: paths.symlink, content: contents.shared },
 		{ path: paths.copy, content: contents.shared },

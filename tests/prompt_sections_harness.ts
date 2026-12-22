@@ -74,7 +74,7 @@ try {
 		_toolDefinitions: new Map(),
 		_getToolExposure: () => "direct",
 		_isActivatable: () => true,
-		agent: { state: { tools: [] }, transformContext: undefined },
+		agent: { state: { tools: [], model: { id: "fixture", name: "Fixture", provider: "test" } }, transformContext: undefined },
 	});
 	const prepare = (AgentSession.prototype as any)._preparePromptAndToolLoadout;
 	const initial = { role: "system", content: "", sections: buildSystemPromptSections(first.systemPromptOptions), toolsAdded: [{ name: "read" }], timestamp: 0 };

@@ -104,7 +104,7 @@ try {
 			args: ["--provider", PROVIDER, "--model", MODEL, "--no-session", "-p", "probe"],
 			env: { RLM_SHARED_SESSIONS: "0", YPI_EXTENSION_DEBUG: "1" },
 			expected: deduplicatedOrder,
-			stderrMarker: ({ contents }) => `__YPI_CONTEXT_FILES_DEDUPLICATED__ removed=2 bytes=${2 * Buffer.byteLength(contents.shared)}`,
+			stderrMarker: ({ contents }) => `__YPI_CONTEXT_FILES_DEDUPLICATED__ removed=1 bytes=${Buffer.byteLength(contents.shared)}`,
 		},
 		{
 			name: "ypi review child",
